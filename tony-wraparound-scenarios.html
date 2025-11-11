@@ -1,0 +1,676 @@
+Here's the complete HTML code for the 15-scenario interactive app. Simply copy all the code below, paste it into a text editor, and save it as an HTML file (e.g., `tony-wraparound-scenarios.html`):
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wraparound Scenario: Tony Johnson - 15 Scenarios</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            background: #F2F2F2;
+            color: #000000;
+            font-family: 'Inter', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .app-container {
+            max-width: 800px;
+            margin: auto;
+            background: #F1F0E3;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(23, 103, 103, 0.15);
+            padding: 36px;
+        }
+        h1 {
+            color: #176767;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #176767;
+            margin-bottom: 28px;
+            font-size: 0.95em;
+        }
+        h2 {
+            color: #176767;
+            margin-top: 28px;
+            font-size: 1.3em;
+        }
+        .scenario, .outcome, .feedback {
+            background: #F2F2F2;
+            border-left: 4px solid #2DACA4;
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+        .outcome {
+            border-left-color: #176767;
+        }
+        .feedback {
+            border-left-color: #2DACA4;
+            font-style: italic;
+        }
+        .choices {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .choice-btn {
+            background: #2DACA4;
+            color: #000000;
+            border: none;
+            border-radius: 6px;
+            padding: 14px 24px;
+            font-size: 1.05em;
+            cursor: pointer;
+            transition: all 0.3s;
+            outline: none;
+            text-align: left;
+            font-family: 'Inter', Arial, sans-serif;
+            font-weight: 500;
+        }
+        .choice-btn:hover, .choice-btn:focus {
+            background: #176767;
+            color: #F1F0E3;
+            transform: translateX(4px);
+        }
+        .reset-btn, .menu-btn {
+            background: #176767;
+            color: #F1F0E3;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 24px;
+            font-size: 1em;
+            margin: 8px 8px 8px 0;
+            cursor: pointer;
+            font-family: 'Inter', Arial, sans-serif;
+            transition: background 0.3s;
+        }
+        .reset-btn:hover, .menu-btn:hover {
+            background: #2DACA4;
+            color: #000000;
+        }
+        .progress {
+            color: #176767;
+            font-weight: bold;
+            margin-bottom: 18px;
+            font-size: 0.9em;
+        }
+        .scenario-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .scenario-card {
+            background: #F2F2F2;
+            border: 2px solid #2DACA4;
+            border-radius: 8px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .scenario-card:hover {
+            background: #2DACA4;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(23, 103, 103, 0.2);
+        }
+        .scenario-card h3 {
+            color: #176767;
+            margin: 0 0 8px 0;
+            font-size: 1.1em;
+        }
+        .scenario-card p {
+            margin: 0;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        @media (max-width: 700px) {
+            .app-container {
+                padding: 20px;
+            }
+            .scenario-menu {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
+</head>
+<body>
+<div class="app-container">
+    <h1>Wraparound Decision-Making Journey</h1>
+    <div class="subtitle">Tony Johnson's Story: 15 Interactive Scenarios</div>
+    <div id="app"></div>
+</div>
+<script>
+const scenarios = [
+    {
+        id: "s1_start",
+        title: "Initial Team Formation",
+        description: "Building the foundation for Tony's support team",
+        scenario: "Tony Johnson, 10, struggles in school and is new to Wraparound in Oklahoma. His parents feel overwhelmed. You're coordinating his first Family Team meeting. Who should be included?",
+        choices: [
+            {id: "s1_family", text: "Include Tony, parents, teacher, and anyone the family identifies as supportive"},
+            {id: "s1_prof", text: "Focus on professionals: therapist, school counselor, case manager"},
+            {id: "s1_wait", text: "Start with just parents to avoid overwhelming Tony"}
+        ]
+    },
+    {
+        id: "s1_family",
+        outcome: "Excellent! The family identifies Tony's uncle and a neighbor Tony trusts. This inclusive approach builds rapport and demonstrates family-driven care.",
+        feedback: "Wraparound teams should reflect the family's natural supports and cultural values, not just formal service providers.",
+        nextStage: "menu"
+    },
+    {
+        id: "s1_prof",
+        outcome: "The team lacks personal connections Tony values. He withdraws during meetings, feeling like 'just another case.'",
+        feedback: "Professional-only teams miss the relational strengths that drive authentic engagement and sustainability.",
+        nextStage: "menu"
+    },
+    {
+        id: "s1_wait",
+        outcome: "Tony feels excluded from decisions about his own life. His buy-in decreases before the process even starts.",
+        feedback: "Youth voice is essential from day one. Age-appropriate inclusion empowers children and improves outcomes.",
+        nextStage: "menu"
+    },
+
+    {
+        id: "s2_start",
+        title: "Discovering Strengths",
+        description: "Identifying Tony's assets and interests",
+        scenario: "During intake, you learn Tony loves science experiments but struggles with reading. How do you frame this information to the team?",
+        choices: [
+            {id: "s2_strength", text: "Highlight his curiosity and scientific thinking as strengths to build upon"},
+            {id: "s2_deficit", text: "Focus on the reading deficit that needs immediate intervention"},
+            {id: "s2_balance", text: "Present both equally without emphasis"}
+        ]
+    },
+    {
+        id: "s2_strength",
+        outcome: "The team identifies a science mentor and uses Tony's passion to motivate reading through science magazines. Engagement soars.",
+        feedback: "Strength-based approaches build confidence and leverage natural motivation for addressing challenges.",
+        nextStage: "menu"
+    },
+    {
+        id: "s2_deficit",
+        outcome: "Tony feels labeled and ashamed. Reading tutoring becomes something he resists rather than embraces.",
+        feedback: "Deficit-focused framing can trigger shame and resistance. Strengths-based language promotes hope and engagement.",
+        nextStage: "menu"
+    },
+    {
+        id: "s2_balance",
+        outcome: "The team gets mixed messages. Interventions lack a clear strength-based foundation, leading to inconsistent support.",
+        feedback: "While acknowledging challenges is important, centering strengths creates the foundation for addressing needs effectively.",
+        nextStage: "menu"
+    },
+
+    {
+        id: "s3_start",
+        title: "Goal Setting Session",
+        description: "Collaboratively establishing Tony's goals",
+        scenario: "The team meets to set goals. Tony says he wants to 'not be in trouble all the time.' How do you respond?",
+        choices: [
+            {id: "s3_reframe", text: "Help Tony reframe this into a positive goal: 'I want to feel successful at school'"},
+            {id: "s3_accept", text: "Accept his goal as stated and work from there"},
+            {id: "s3_replace", text: "Suggest professional goals like 'improve classroom behavior by 50%'"}
+        ]
+    },
+    {
+        id: "s3_reframe",
+        outcome: "Tony engages with this positive framing. The team identifies specific ways he can 'feel successful,' including science club participation.",
+        feedback: "Reframing deficit-based statements into positive, achievable goals increases motivation and clarifies action steps.",
+        nextStage: "menu"
+    },
+    {
+        id: "s3_accept",
+        outcome: "The goal is too vague to create actionable strategies. The team struggles to measure progress or celebrate wins.",
+        feedback: "While honoring youth voice matters, facilitators should help translate concerns into actionable, positive goals.",
+        nextStage: "menu"
+    },
+    {
+        id: "s3_replace",
+        outcome: "Tony disengages. The goals feel imposed rather than his own, reducing his investment in the process.",
+        feedback: "Professional goals without youth buy-in undermine the family-driven principle central to Wraparound success.",
+        nextStage: "menu"
+    },
+
+    {
+        id: "s4_start",
+        title: "Cultural Considerations",
+        description: "Respecting family cultural values",
+        scenario: "Tony's grandmother, who helps raise him, prefers traditional discipline methods. Team members express concern. How do you facilitate this conversation?",
+        choices: [
+            {id: "s4_explore", text: "Explore the values behind her approach and find culturally respectful alternatives together"},
+            {id: "s4_educate", text: "Provide research on effective discipline strategies to change her approach"},
+            {id: "s4_avoid", text: "Avoid the topic to prevent conflict"}
+        ]
+    },
+    {
+        id: "s4_explore",
+        outcome: "Grandmother shares that discipline represents caring in her culture. The team finds strength-based approaches that honor this value. She becomes a champion.",
+        feedback: "Cultural humility and curiosity build trust and lead to solutions that families will actually sustain.",
+        nextStage: "menu"
+    },
+    {
+        id: "s4_educate",
+        outcome: "Grandmother feels judged and criticized. She stops attending meetings, creating a gap in Tony's support system.",
+        feedback: "Lecturing families about 'better' approaches damages relationships and ignores cultural wisdom and context.",
+        nextStage: "menu"
+    },
+    {
+        id: "s4_avoid",
+        outcome: "Tension simmers unaddressed. Inconsistent discipline at home and school confuses Tony, and conflicts worsen.",
+        feedback: "Avoiding difficult conversations prevents teams from aligning strategies and respecting diverse perspectives.",
+        nextStage: "menu"
+    },
+
+    {
+        id: "s5_start",
+        title: "Crisis Response",
+        description: "Handling an unexpected behavioral crisis",
+        scenario: "Tony has a major outburst at school, throwing supplies and yelling. The principal calls demanding immediate removal. What's your first step?",
+        choices: [
+            {id: "s5_convene", text: "Convene an emergency team meeting to understand what happened and adjust the plan"},
+            {id: "s5_consequence", text: "Support the school's consequence while Tony cools down"},
+            {id: "s5_crisis", text: "Immediately refer Tony to crisis intervention services"}
+        ]
+    },
+    {
+        id: "s5_convene",
+        outcome: "The team discovers Tony was bullied that morning. They implement peer mediation and check-in protocols. Future incidents decrease dramatically.",
+        feedback: "Crises often signal unmet needs. Team collaboration uncovers root causes and prevents future escalations.",
+        nextStage: "menu"
+    },
+    {
+        id: "s5_consequence",
+        outcome: "Tony is suspended. He falls further behind academically, and his sense of failure deepens. The underlying issue remains unaddressed.",
+        feedback: "Consequences without understanding context miss opportunities to address underlying needs and prevent recurrence.",
+        nextStage: "menu"
+    },
+    {
+        id: "s5_crisis",
+        outcome: "Tony is hospitalized unnecessarily. The family feels the team overreacted, and trust erodes.",
+        feedback: "Jumping to crisis services without team input can escalate situations unnecessarily and damage family relationships.",
+        nextStage: "menu"
+    },
+
+    {
+        id: "s6_start",
+        title: "Resource Coordination",
+        description: "Managing multiple service providers",
+        scenario: "Tony now has therapy on Tuesdays, tutoring on Wednesdays, and mentoring on Thursdays. His mom reports he's exhausted and resisting services. What do you do?",
+        choices: [
+            {id: "s6_consolidate", text: "Convene the team to streamline services and reduce appointment burden"},
+            {id: "s6_persist", text: "Encourage mom to persist—these services are essential"},
+            {id: "s6_reduce", text: "Cut services unilaterally to reduce stress"}
+        ]
+    },
+    {
+        id: "s6_consolidate",
+        outcome: "The team combines tutoring with mentoring and schedules therapy more flexibly. Tony engages better with fewer, more integrated supports.",
+        feedback: "Service coordination prevents burnout and duplication. Quality and integration matter more than quantity.",
+        nextStage: "menu"
+    },
+    {
+        id: "s6_persist",
+        outcome: "Tony becomes increasingly resistant. Eventually, the family disengages entirely, feeling unheard and exhausted.",
+        feedback: "Ignoring family feedback about service burden undermines the family-driven principle and leads to dropout.",
+        nextStage: "menu"
+    },
+    {
+        id: "s6_reduce",
+        outcome: "Without team input, you cut services others considered essential. Confusion and conflict arise among providers.",
+        feedback: "Unilateral decisions violate team collaboration principles. Shared decision-making ensures coordinated care.",
+        nextStage: "menu"
+    },
+
+    {
+        id: "s7_start",
+        title: "Celebrating Progress",
+        description: "Recognizing and reinforcing success",
+        scenario: "Tony has attended school consistently for three weeks and completed his science project. How should the team respond?",
+        choices: [
+            {id: "s7_celebrate", text: "Hold a brief team meeting to celebrate and identify what's working"},
+            {id: "s7_acknowledge", text: "Send Tony a congratulatory note"},
+            {id: "s7_continue", text: "Don't make a big deal—just keep the momentum going"}
+        ]
+    },
+    {
+        id: "s7_celebrate",
+        outcome: "The celebration energizes everyone. Identifying what worked helps replicate success. Tony feels proud and motivated.",
+        feedback: "Celebrating milestones builds momentum, reinforces positive behaviors, and strengthens team relationships.",
+        nextStage: "menu"
+    },
+    {
+        id: "s7_acknowledge",
+        outcome: "Tony appreciates the note, but the team misses an opportunity to analyze success factors for future replication.",
+        feedback: "While recognition helps, team reflection on what's working ensures strategies can be maintained and expanded.",
+        nextStage: "menu"
+    },
+    {
+        id: "s7_continue",
+        outcome: "Tony feels his efforts go unnoticed. Motivation wanes, and old patterns resurface.",
+        feedback: "Failing to celebrate progress can diminish motivation and miss opportunities to reinforce effective strategies.",
+        nextStage: "menu"
+    },
+
+    {
+        id: "s8_start",
+        title: "Conflict Resolution",
+        description: "Addressing disagreements within the team",
+        scenario: "Tony's teacher and therapist disagree about whether he should be held to the same behavioral standards as peers. The debate becomes heated. How do you facilitate?",
+        choices: [
+            {id: "s8_refocus", text: "Refocus the conversation on Tony's needs and what helps him succeed"},
+            {id: "s8_vote", text: "Take a team vote to make a democratic decision"},
+            {id: "s8_defer", text: "Defer to the professional with the most expertise"}
+        ]
+    },
+    {
+        id: "s8_refocus",
+        outcome: "The team realizes both perspectives have merit. They create individualized accommodations that maintain expectations while supporting Tony's needs.",
+        feedback: "Refocusing on the child's needs moves teams from positional debates to collaborative problem-solving.",
+        nextStage: "menu"
+    },
+    {
+        id: "s8_vote",
+        outcome: "The 'losing' side feels dismissed. Team cohesion suffers, affecting Tony's care continuity.",
+        feedback: "Voting creates winners and losers, damaging collaboration. Consensus-building honors all perspectives.",
+        nextStage: "menu"
+    },
+    {
+        id: "s8_defer",
+        outcome: "Team members feel their input doesn't matter. Engagement decreases, and the family voice is marginalized.",
+        feedback: "Hierarchical decision-making contradicts Wraparound's collaborative principles and silences important perspectives.",
+        nextStage: "menu"
+    },
+
+    {
+        id: "s9_start",
+        title: "Transition Planning",
+        description: "Preparing Tony for reduced support",
+        scenario: "After six months of progress, the team considers reducing meeting frequency. Tony's mom expresses anxiety about this. How do you respond?",
+        choices: [
+            {id: "s9_gradual", text: "Develop a gradual transition plan with built-in checkpoints and emergency protocols"},
+            {id: "s9_ready", text: "Reassure her that Tony is ready and encourage independence"},
+            {id: "s9_maintain", text: "Maintain current meeting frequency until mom feels comfortable"}
+        ]
+    },
+    {
+        id: "s9_gradual",
+        outcome: "The gradual approach with safety nets builds mom's confidence. Transitions succeed, and gains are sustained.",
+        feedback: "Intentional transition planning with family input prevents regression and builds sustainable self-sufficiency.",
+        nextStage: "menu"
+    },
+    {
+        id: "s9_ready",
+        outcome: "Mom feels dismissed. When a challenge arises, she doesn't reach out, and Tony's progress falters.",
+        feedback: "Dismissing family concerns during transitions can lead to disengagement and preventable setbacks.",
+        nextStage: "menu"
+    },
+    {
+        id: "s9_maintain",
+        outcome: "Dependency on the team continues unnecessarily. The family doesn't develop confidence in managing independently.",
+        feedback: "While responsive to concerns, failing to build toward independence can create unhealthy dependency.",
+        nextStage: "menu"
+    },
+
+    {
+        id: "s10_start",
+        title: "Addressing Trauma",
+        description: "Responding to trauma disclosure",
+        scenario: "During a check-in, Tony discloses he witnessed domestic violence before his parents separated. This explains some behaviors. How does the team respond?",
+        choices: [
+            {id: "s10_revise", text: "Pause and sensitively revise the plan to incorporate trauma-informed strategies"},
+            {id: "s10_refer", text: "Immediately refer to trauma therapy specialist"},
+            {id: "s10_continue", text: "Acknowledge it but continue with the current plan"}
+        ]
+    },
+    {
+        id: "s10_revise",
+        outcome: "The team integrates trauma-informed approaches across all settings. Tony feels safer and his coping skills improve significantly.",
+        feedback: "Trauma-informed care must be woven throughout the plan, not just addressed in therapy. Team alignment is essential.",
+        nextStage: "menu"
+    },
+    {
+        id: "s10_refer",
+        outcome: "Therapy helps, but school and home strategies remain unchanged. Tony experiences inconsistency and confusion across environments.",
+        feedback: "Trauma treatment works best when all team members use trauma-informed approaches consistently.",
+        nextStage: "menu"
+    },
+    {
+        id: "s10_continue",
+        outcome: "Without adjustments, strategies don't address Tony's actual needs. Behaviors persist, and he feels misunderstood.",
+        feedback: "Ignoring new information about trauma prevents teams from providing appropriate, effective support.",
+        nextStage: "menu"
+    },
+
+    {
+        id: "s11_start",
+        title: "Family Empowerment",
+        description: "Building family leadership capacity",
+        scenario: "Tony's mom has developed expertise in supporting him. Another family asks for advice. Should mom become a peer support specialist?",
+        choices: [
+            {id: "s11_support", text: "Encourage and support her in exploring this meaningful role"},
+            {id: "s11_caution", text: "Caution that it might interfere with focusing on Tony"},
+            {id: "s11_neutral", text: "Stay neutral and let her decide without input"}
+        ]
+    },
+    {
+        id: "s11_support",
+        outcome: "Mom pursues training and becomes an empowered advocate. Her confidence benefits Tony and helps other families navigate Wraparound.",
+        feedback: "Supporting family members in leadership roles honors their expertise and strengthens the broader community.",
+        nextStage: "menu"
+    },
+    {
+        id: "s11_caution",
+        outcome: "Mom feels her growth is discouraged. She questions her capabilities and becomes less assertive in Tony's care.",
+        feedback: "Discouraging family empowerment can undermine confidence and contradict Wraparound's strength-building philosophy.",
+        nextStage: "menu"
+    },
+    {
+        id: "s11_neutral",
+        outcome: "Mom interprets neutrality as lack of support. She doesn't pursue the opportunity, missing a meaningful growth experience.",
+        feedback: "While respecting autonomy, affirmative encouragement helps families recognize and develop their strengths.",
+        nextStage: "menu"
+    },
+
+    {
+        id: "s12_start",
+        title: "School Collaboration",
+        description: "Integrating school and Wraparound plans",
+        scenario: "Tony has both an IEP at school and a Wraparound plan. The plans have conflicting goals and strategies. What's your approach?",
+        choices: [
+            {id: "s12_integrate", text: "Facilitate a joint meeting to align and integrate both plans"},
+            {id: "s12_separate", text: "Keep them separate—they serve different purposes"},
+            {id: "s12_priority", text: "Make the Wraparound plan take priority"}
+        ]
+    },
+    {
+        id: "s12_integrate",
+        outcome: "Integration creates one coherent plan. Tony experiences consistency, and all systems work together effectively.",
+        feedback: "Integrated planning eliminates duplication and confusion, providing seamless support across all life domains.",
+        nextStage: "menu"
+    },
+    {
+        id: "s12_separate",
+        outcome: "Tony receives mixed messages. Strategies contradict, and progress in one area doesn't translate to others.",
+        feedback: "Fragmented planning creates confusion and inefficiency. Coordination across systems is essential.",
+        nextStage: "menu"
+    },
+    {
+        id: "s12_priority",
+        outcome: "School staff feel undermined and become less collaborative. Important educational supports are weakened.",
+        feedback: "Hierarchical approaches damage partnerships. Plans should be integrated as equals, not prioritized.",
+        nextStage: "menu"
+    },
+
+    {
+        id: "s13_start",
+        title: "Financial Barriers",
+        description: "Addressing resource limitations",
+        scenario: "The team identifies that Tony would benefit from a community sports program, but the family can't afford it. What do you do?",
+        choices: [
+            {id: "s13_creative", text: "Brainstorm creative funding solutions with the team (scholarships, sponsorships, grants)"},
+            {id: "s13_alternative", text: "Find a free alternative activity"},
+            {id: "s13_document", text: "Document the unmet need and move on"}
+        ]
+    },
+    {
+        id: "s13_creative",
+        outcome: "The mentor's workplace sponsors Tony's registration. He joins the team, develops friendships, and his confidence soars.",
+        feedback: "Creative problem-solving and leveraging team connections can overcome financial barriers to important supports.",
+        nextStage: "menu"
+    },
+    {
+        id: "s13_alternative",
+        outcome: "The alternative is fine, but not what Tony wanted. His engagement is lukewarm compared to his initial enthusiasm.",
+        feedback: "While alternatives may work, advocacy for the family's first choice honors their voice and increases engagement.",
+        nextStage: "menu"
+    },
+    {
+        id: "s13_document",
+        outcome: "Tony feels disappointed. The team misses an opportunity to demonstrate advocacy and creative problem-solving.",
+        feedback: "Simply documenting unmet needs without attempting solutions contradicts Wraparound's commitment to individualized support.",
+        nextStage: "menu"
+    },
+
+    {
+        id: "s14_start",
+        title: "Sibling Inclusion",
+        description: "Supporting the whole family system",
+        scenario: "Tony's younger sister starts showing behavioral challenges, possibly from stress about family focus on Tony. How should the team respond?",
+        choices: [
+            {id: "s14_expand", text: "Expand the Wraparound approach to support the whole family system"},
+            {id: "s14_separate", text: "Refer sister to separate services to keep Tony's plan focused"},
+            {id: "s14_monitor", text: "Monitor the situation but maintain focus on Tony"}
+        ]
+    },
+    {
+        id: "s14_expand",
+        outcome: "Family-wide support reduces stress for everyone. Sister's behaviors improve, and Tony benefits from a healthier family dynamic.",
+        feedback: "Wraparound recognizes that supporting the whole family system creates sustainable change for the identified child.",
+        nextStage: "menu"
+    },
+    {
+        id: "s14_separate",
+        outcome: "The family now navigates two separate systems. Stress increases, and resources are inefficiently duplicated.",
+        feedback: "Separating family members into different systems increases burden and misses opportunities for integrated support.",
+        nextStage: "menu"
+    },
+    {
+        id: "s14_monitor",
+        outcome: "Sister's challenges escalate into a crisis before action is taken. Early intervention opportunities are lost.",
+        feedback: "Waiting until problems escalate contradicts prevention-focused, family-centered Wraparound principles.",
+        nextStage: "menu"
+    },
+
+    {
+        id: "s15_start",
+        title: "Sustaining Success",
+        description: "Ensuring long-term stability",
+        scenario: "Tony has made remarkable progress over 10 months. The team is planning formal closure. What's most important for sustainability?",
+        choices: [
+            {id: "s15_natural", text: "Ensure natural supports are strengthened and family has skills/resources to continue independently"},
+            {id: "s15_professional", text: "Maintain ongoing professional check-ins quarterly"},
+            {id: "s15_crisis", text: "Create a detailed crisis plan in case problems resurface"}
+        ]
+    },
+    {
+        id: "s15_natural",
+        outcome: "The family maintains gains through strengthened relationships and skills. They successfully navigate minor setbacks independently and feel empowered.",
+        feedback: "Successful Wraparound builds sustainable natural supports and family capacity, not dependency on formal services.",
+        nextStage: "menu"
+    },
+    {
+        id: "s15_professional",
+        outcome: "The family remains dependent on professional input and lacks confidence in managing challenges independently.",
+        feedback: "Continued professional involvement can undermine family empowerment and self-efficacy—the ultimate goals of Wraparound.",
+        nextStage: "menu"
+    },
+    {
+        id: "s15_crisis",
+        outcome: "The focus on 'what if' problems creates anxiety. The family views success as fragile rather than sustainable.",
+        feedback: "While planning matters, overemphasizing crises can undermine confidence. Focus on strengths and natural supports.",
+        nextStage: "menu"
+    },
+];
+
+const appDiv = document.getElementById('app');
+let currentPath = [];
+
+function showMenu() {
+    currentPath = [];
+    appDiv.innerHTML = '<h2>Choose a Scenario</h2><p>Select any of the 15 scenarios below to practice decision-making in Tony\'s Wraparound journey.</p><div class="scenario-menu"></div>';
+    const menuDiv = appDiv.querySelector('.scenario-menu');
+    
+    scenarios.filter(s => s.title).forEach((scenario, index) => {
+        const card = document.createElement('div');
+        card.className = 'scenario-card';
+        card.innerHTML = `<h3>${index + 1}. ${scenario.title}</h3><p>${scenario.description}</p>`;
+        card.onclick = () => renderScenario(scenario.id);
+        menuDiv.appendChild(card);
+    });
+}
+
+function renderScenario(stageId) {
+    if (stageId === 'menu') {
+        showMenu();
+        return;
+    }
+    
+    currentPath.push(stageId);
+    const stage = scenarios.find(s => s.id === stageId);
+    
+    if (!stage) {
+        showMenu();
+        return;
+    }
+    
+    appDiv.innerHTML = '';
+    
+    if (stage.scenario) {
+        const scenarioNumber = scenarios.filter(s => s.title).findIndex(s => s.id === stageId) + 1;
+        appDiv.innerHTML += `
+            <div class="progress">Scenario ${scenarioNumber}: ${stage.title}</div>
+            <div class="scenario"><strong>Situation:</strong> ${stage.scenario}</div>
+        `;
+        
+        let choicesHTML = '<div class="choices">';
+        for (const choice of stage.choices) {
+            choicesHTML += `<button class="choice-btn" onclick="renderScenario('${choice.id}')">${choice.text}</button>`;
+        }
+        choicesHTML += '</div>';
+        appDiv.innerHTML += choicesHTML;
+        appDiv.innerHTML += '<button class="menu-btn" onclick="showMenu()">← Back to Menu</button>';
+    } else if (stage.outcome) {
+        appDiv.innerHTML += `
+            <div class="outcome"><strong>Outcome:</strong> ${stage.outcome}</div>
+            <div class="feedback"><strong>Learning Point:</strong> ${stage.feedback}</div>
+            <button class="reset-btn" onclick="showMenu()">← Back to Menu</button>
+        `;
+    }
+}
+
+window.renderScenario = renderScenario;
+window.showMenu = showMenu;
+
+showMenu();
+</script>
+</body>
+</html>
+```
+
+**How to use:**
+1. Copy the entire code above
+2. Paste it into a text editor (Notepad, TextEdit, VS Code, etc.)
+3. Save the file with a `.html` extension (e.g., `tony-scenarios.html`)
+4. Open the file in any web browser (Chrome, Firefox, Safari, Edge)
+
+The app is completely self-contained and will work offline. It includes all 15 interactive scenarios about Tony Johnson's Wraparound journey with your specified brand colors (Primary #176767, Accent #2DACA4, Light Accent #F1F0E3) and Inter font.
+
+Sources
